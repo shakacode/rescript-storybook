@@ -24,6 +24,6 @@ let createStory = (
   (),
 ): story => {
   let story = storiesOf(title, _module)
-  List.iter(dec => addDecorator(story, dec), decorators)
+  decorators->Belt.List.forEach(dec => addDecorator(story, dec))
   {add: (name: string, c: chapter) => extAdd(story, name, c)}
 }
